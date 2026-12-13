@@ -184,6 +184,7 @@
     if (!entry) return data;
     const rest = liveBin(data.bin).filter((b) => b !== entry);
     if (entry.kind === 'tx') {
+      try { check({ tx: [entry.data], accounts: data.accounts.map((a) => Object.assign({}, a)) }); } catch (e) { data.bin = rest; return data; }
       if (!data.tx.some((t) => t.id === entry.data.id)) data.tx.push(entry.data);
       data.bin = rest;
       return data;

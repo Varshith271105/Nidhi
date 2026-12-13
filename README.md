@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" width="800" alt="Nidhi: your money, kept safe on this phone">
+</p>
+
 # Nidhi
 
 A private, offline money manager for Android. Track what you earn, spend and save, plan your bills,

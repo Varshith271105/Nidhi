@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Nidhi. Your money, kept safe on this phone">
+<style>
+.sp-pen { fill: none; stroke: #ffe7ae; stroke-width: 10; stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sp-write .34s cubic-bezier(.6,0,.3,1) forwards, sp-ink .25s 1.12s forwards; }
+.sp-pen.p1 { animation-delay: .1s, 1.12s; } .sp-pen.p2 { animation-delay: .44s, 1.12s; } .sp-pen.p3 { animation-delay: .78s, 1.12s; }
+.sp-fill { opacity: 0; animation: sp-show .3s 1.02s forwards; }
+.sp-mark { transform-box: fill-box; transform-origin: center; animation: sp-pop .55s 1.15s cubic-bezier(.3,.7,.3,1) both; }
+.sp-gem { transform-box: fill-box; transform-origin: center; animation: sp-drop .55s cubic-bezier(.2,.9,.3,1.35) 1.45s both; }
+.word { animation: sp-up .5s 1.6s both; }
+.line { animation: sp-up .5s 1.8s both; }
+@keyframes sp-write { to { stroke-dashoffset: 0; } }
+@keyframes sp-ink { to { opacity: 0; } }
+@keyframes sp-show { to { opacity: 1; } }
+@keyframes sp-pop { 40% { transform: scale(1.18); } 70% { transform: scale(.96); } to { transform: none; } }
+@keyframes sp-drop { from { opacity: 0; transform: translateY(-18px) rotate(-90deg) scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes sp-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } .sp-fill { opacity: 1; } .sp-pen { display: none; } }
+</style>
+<defs><radialGradient id="bg" cx="50%" cy="38%" r="72%"><stop offset="0" stop-color="#12594f"/><stop offset="1" stop-color="#041a18"/></radialGradient></defs>
+<rect width="800" height="420" rx="24" fill="url(#bg)"/>
+<svg x="305" y="34" width="190" height="190" viewBox="24 22 60 60" overflow="visible">
+<defs><linearGradient id="lgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7ae"/><stop offset="1" stop-color="#c8901f"/></linearGradient>
+<linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cf6b"/><stop offset="1" stop-color="#b57a12"/></linearGradient>
+<linearGradient id="lgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#e3ac3a"/></linearGradient>
+<linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9fff0"/><stop offset="1" stop-color="#2fc7a5"/></linearGradient></defs>
+<g class="sp-mark"><g class="sp-fill"><path fill="url(#lgL)" d="M35,33 H45 V75 H35 Z"/><path fill="url(#lgR)" d="M63,47 H73 V75 H63 Z"/><path fill="url(#lgD)" d="M35,33 L45.6,33 L73,75 L62.4,75 Z"/></g>
+<path class="sp-pen p1" pathLength="1" d="M40,75 V35.5"/><path class="sp-pen p2" pathLength="1" d="M40.3,33 L67.7,75"/><path class="sp-pen p3" pathLength="1" d="M68,75 V47"/></g>
+<g class="sp-gem"><path fill="url(#lgG)" d="M68,28.5 L75.5,36 L68,43.5 L60.5,36 Z"/><path fill="#fff" opacity=".4" d="M68,28.5 L71.5,36 L68,43.5 L64.5,36 Z"/></g></svg>
+<g transform="translate(314 262) scale(1.3 1.2)"><g class="word"><path d="M0,48V0L22,48V0 M38,0V48 M54,0V48 M54,3H66Q76,3 76,14V34Q76,45 66,45H54 M92,0V48 M114,0V48 M92,24H114 M132,0V48" fill="none" stroke="#ffe7ae" stroke-width="6" stroke-linejoin="miter"/></g></g>
+<g class="line"><text x="400" y="364" text-anchor="middle" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="20" fill="#bfe8de">Your money, kept safe on this phone</text></g>
+</svg>

@@ -69,3 +69,14 @@ test('deleting a used category or account moves its entries and keeps the total 
   assert.strictEqual(d.bills[0].categoryId, 'other');
   S.normalize(JSON.parse(JSON.stringify(d)));
 });
+
+test('a tampered recycle-bin entry cannot come back into the app', () => {
+  const S2 = require('../app/store.js');
+  const d = S2.defaults();
+  d.bin = [{ id: 'b1', at: Date.now(), kind: 'tx', data: { id: '"><img src=x>', type: 'expense', date: '2026-01-01', amount: 1, categoryId: 'food', accountId: 'cash' } }];
+  S2.unbin(d, 'b1');
+  assert.deepStrictEqual([d.tx.length, d.bin.length], [0, 0]);
+  d.bin = [{ id: 'b2', at: Date.now(), kind: 'tx', data: { id: 'ok1', type: 'expense', date: '2026-01-01', amount: 1, categoryId: 'food', accountId: 'cash' } }];
+  S2.unbin(d, 'b2');
+  assert.strictEqual(d.tx.length, 1);
+});
