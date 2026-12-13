@@ -250,7 +250,9 @@
       const attrs = `class="slice" fill="${color}" tabindex="0" role="button" data-slice="${i}" data-dx="${full ? 0 : (Math.sin(mid) * 11).toFixed(1)}" data-dy="${full ? 0 : (-Math.cos(mid) * 11).toFixed(1)}" data-name="${esc(c.name)}" data-pct="${(it.share * 100).toFixed(1)}%" data-money="${esc(money(it.amount))}" aria-label="${esc(c.name)} ${(it.share * 100).toFixed(1)}% ${esc(money(it.amount))}"`;
       const shape = full ? `<circle ${attrs} cx="${cx}" cy="${cy}" r="${r}"/>`
         : `<path ${attrs} d="M${cx} ${cy}L${pt(a0, r)}A${r} ${r} 0 ${it.share > 0.5 ? 1 : 0} 1 ${pt(a1, r)}Z"/>`;
-      return { shape, mid, ly: pt(mid, ring)[1], right: Math.sin(mid) >= 0, color, it, c };
+      // the side of the pie: the same slice, darker and a little lower, so it reads as a solid disc
+      const side = full ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}"/>` : `<path d="M${cx} ${cy}L${pt(a0, r)}A${r} ${r} 0 ${it.share > 0.5 ? 1 : 0} 1 ${pt(a1, r)}Z" fill="${color}"/>`;
+      return { shape, side, mid, ly: pt(mid, ring)[1], right: Math.sin(mid) >= 0, color, it, c };
     });
     labelRuler.font = `600 11px ${getComputedStyle(document.body).fontFamily}`;
     let labels = '';
@@ -270,7 +272,7 @@
           + `<text x="${x.toFixed(1)}" y="${(p.ly - 1).toFixed(1)}">${esc(name)}<tspan x="${x.toFixed(1)}" dy="13">${pct}</tspan></text>`;
       }
     }
-    return `<div class="chart"><svg viewBox="0 0 376 282" aria-label="Share by category"><g class="labels">${labels}</g>${slices.map((p) => p.shape).join('')}</svg><div class="tip" hidden></div></div>`;
+    return `<div class="chart"><svg viewBox="0 0 376 282" aria-label="Share by category"><g class="labels">${labels}</g><g class="pie-side" transform="translate(0 11)" aria-hidden="true">${slices.map((p) => p.side).join('')}</g>${slices.map((p) => p.shape).join('')}</svg><div class="tip" hidden></div></div>`;
   }
 
   // Mouse: hovering pops a slice out. Touch: tap to pop out, tap again (or elsewhere) to put it back.
@@ -530,7 +532,7 @@
   // The share edition of the Android app has no notification access at all.
   const canCapture = () => !(window.Android && window.Android.captureSupported && !window.Android.captureSupported());
   function moreScreen() {
-    const row = (act, icon, title, hint) => `<button class="row" data-act="${act}"><span class="emoji">${Ic.svg(icon)}</span><span class="grow">${title}<small>${hint}</small></span></button>`;
+    const row = (act, icon, title, hint) => `<button class="row" data-act="${act}"><span class="emoji">${icon === 'coin' ? '<i class="coin big" aria-hidden="true"></i>' : Ic.svg(icon)}</span><span class="grow">${title}<small>${hint}</small></span></button>`;
     return ['<div class="bar"><h1>More</h1></div>', `
       <div class="card"><h2>Settings</h2>
         ${row('catExpense', 'list', 'Categories & accounts', 'Expense, income and accounts')}
@@ -607,11 +609,13 @@
 
   function render() {
     document.documentElement.dataset.tone = Gm.tone(data, S.today()).key;
+    document.documentElement.style.setProperty('--coin-sign', JSON.stringify(data.settings.currency));
     document.documentElement.dataset.hero = view.tab;   // each section wears a different hero's colours
     syncHero();
     quick.hidden = true;
     $('#fab').setAttribute('aria-expanded', 'false');
     if (liveCtl) { liveCtl.destroy(); liveCtl = null; }
+    roadSpec = null;
     const [header, body] = SCREENS[view.tab]();
     $('#header').innerHTML = header;
     $('#main').innerHTML = body;
@@ -622,7 +626,9 @@
     wireViz();
     const live = $('[data-live]');
     if (live && window.Mascot) window.Mascot.mount(live, { bot: live.dataset.bot, mood: 'calm' }).then((c) => { if (c && live.isConnected) liveCtl = c; else if (c) c.destroy(); });
-    if (view.tab === 'journey' && view.jfocus) { view.jfocus = false; const cur = $('.node.current'); if (cur) cur.scrollIntoView({ block: 'center' }); }
+    const focus = view.tab === 'journey' && view.jfocus;
+    if (focus) view.jfocus = false;
+    mountRoad(focus);
     const period = $('#period');
     if (period) period.onchange = () => { view.period = period.value; render(); };
     const vg = $('#vzgroup'); if (vg) vg.onchange = () => { view.vz.group = vg.value; render(); };
@@ -657,13 +663,14 @@
   const sheet = $('#sheet');
   function openSheet(title, html, onMount) {
     hideKeypad();
+    delete sheet.dataset.theme;
     sheet.innerHTML = `<div class="inner"><div class="bar"><button class="icon" data-close aria-label="Back">${ICONS.back}</button><h1>${esc(title)}</h1></div>${html}</div>`;
     sheet.hidden = false;
     sheet.scrollTop = 0;
     $('[data-close]', sheet).onclick = closeSheet;
     if (onMount) onMount(sheet);
   }
-  function closeSheet() { if (liveSheet) { liveSheet.destroy(); liveSheet = null; } hideKeypad(); delete sheet.dataset.mood; sheet.hidden = true; sheet.innerHTML = ''; lucyDrafting(false); }
+  function closeSheet() { if (liveSheet) { liveSheet.destroy(); liveSheet = null; } hideKeypad(); delete sheet.dataset.mood; delete sheet.dataset.theme; sheet.hidden = true; sheet.innerHTML = ''; lucyDrafting(false); }
 
   const field = (label, control) => `<div class="field"><label>${label}</label>${control}</div>`;
   const input = (name, value, attrs) => `<input name="${name}" value="${esc(value)}" ${attrs || ''}>`;
@@ -717,8 +724,30 @@
   function jarHtml(g, big) {
     const saved = S.jarSaved(data, g.id), done = !!g.doneAt, pc = done ? 100 : pctOf(saved, g.target);
     const fill = done ? 100 : saved > 0 ? Math.max(8, pc) : 0;   // any saving shows at least a little liquid
-    return `<span class="jar ${done ? 'done' : ''} ${big ? 'big' : ''}" style="--jc:${esc(g.color || '#ffd34d')};--fill:${fill}%"><span class="jar-lid"></span><span class="jar-glass"><span class="jar-liquid"><i></i><i></i><i></i></span><span class="jar-ico">${Ic.of(g.icon, 'jar')}</span></span></span>`;
+    return `<span class="jar ${done ? 'done' : ''} ${big ? 'big' : ''}" data-c="${esc(g.color || '#ffd34d')}" data-f="${fill}" style="--jc:${esc(g.color || '#ffd34d')};--fill:${fill}%"><span class="jar-lid"></span><span class="jar-glass"><span class="jar-liquid"><i></i><i></i><i></i></span><span class="jar-ico">${Ic.of(g.icon, 'jar')}</span></span></span>`;
   }
+
+  // Every jar on screen is redrawn in 3D: a still picture for the small ones, a living one for the big one.
+  // The flat CSS jar stays underneath for phones without WebGL.
+  function dressJars() {
+    const jars = [...document.querySelectorAll('.jar:not([data-3d])')];
+    if (!jars.length || !window.Load3D) return;
+    jars.forEach((el) => { el.dataset['3d'] = '1'; });
+    window.Load3D.core().then(() => jars.forEach((el) => {
+      if (!el.isConnected) return;
+      const c = el.dataset.c, f = Number(el.dataset.f) / 100;
+      if (el.classList.contains('big')) {
+        el.classList.add('has3d');
+        if (window.Nidhi3D.jarLive(el, c, f)) return;
+      }
+      const url = window.Nidhi3D.jarStill(c, f);
+      el.classList.toggle('has3d', !!url);
+      if (url) { const img = new Image(); img.className = 'j3'; img.alt = ''; img.src = url; el.appendChild(img); }
+    })).catch(() => { });
+  }
+  let jarsDue = 0;
+  new MutationObserver(() => { if (!jarsDue) jarsDue = requestAnimationFrame(() => { jarsDue = 0; dressJars(); }); })
+    .observe(document.body, { childList: true, subtree: true });
 
   // The home screen keeps one slim row (level, calm streak, coins); the full month summary lives at the top of Journey.
   function recapBanner() {
@@ -797,17 +826,18 @@
     const g = data.game, lv = Gm.level(g.xp), run = Gm.streak(data, todayStr());
     const week = Gm.week(data, todayStr());
     const dots = week.map((d, i) => `<i class="d ${d.state}"><span>${WEEK_LETTERS[i]}</span></i>`).join('');
-    const ch = Gm.challenges(data, todayStr()).map((c) => `<div class="row"><span class="check ${c.done ? 'on' : ''}">${c.done ? Ic.svg('check') : ''}</span><span class="grow">${esc(c.title)}<small>${c.progress} of ${c.goal} · ${c.xp} XP</small></span></div>`).join('');
+    const ch = Gm.challenges(data, todayStr()).map((c) => `<div class="row quest ${c.done ? 'won' : ''}"><span class="medal3d">${c.done ? Ic.svg('check') : ''}</span><span class="grow">${esc(c.title)}<small>${c.progress} of ${c.goal} · ${c.xp} XP</small></span></div>`).join('');
     const jars = data.goals.map((x) => `<button class="row" data-jar="${x.id}"><span class="emoji">${Ic.of(x.icon, 'jar')}</span><span class="grow">${esc(x.name)}<small>${money(S.jarSaved(data, x.id))} of ${money(x.target)}${x.doneAt ? ' · filled' : ''}</small><span class="meter gold"><i style="width:${x.doneAt ? 100 : pctOf(S.jarSaved(data, x.id), x.target)}%"></i></span></span></button>`).join('');
     openSheet('Rewards', `
-      <div class="card"><div class="lvbig"><b>Level ${lv.level}</b><span>${lv.title} · ${g.xp} XP</span></div>
-        <div class="g-xp wide"><i style="width:${pctOf(lv.into, lv.span)}%"></i></div>
+      <div class="card"><div class="lvring" style="--p:${pctOf(lv.into, lv.span)}"><div><small>Level</small><b>${lv.level}</b></div></div>
+        <div class="lvsub"><b>${lv.title}</b><span>${g.xp} XP · ${lv.next - g.xp} to level ${lv.level + 1}</span></div>
         <div class="g-week roomy">${dots}</div>
         <p class="note">${run} calm day${run === 1 ? '' : 's'} in a row · best ${Math.max(g.best, run)}. A calm day is a day you open the app and spend nothing: it earns 10 XP. Every 3 in a row pays ${Gm.COINS.three} gold coins and every 7 pays ${Gm.COINS.week}. Spending ends the streak, but money from your treasure box never does.</p></div>
       <div class="card"><h2>This week</h2>${ch}</div>
       <div class="card"><h2>Savings jars</h2>${jars || '<p class="note">Name something you are saving for and watch it fill up.</p>'}<div class="actions"><button class="btn" data-newgoal>New jar</button></div></div>
       <div class="card"><h2>Gold coins</h2><div class="wallet-line"><i class="coin big" aria-hidden="true"></i><b>${g.coins}</b><span>coins · ${Gm.COINS.unlock} unlocks the next bot</span></div><div class="actions"><button class="btn" data-journey>Open my journey</button></div></div>
       <p class="note">XP comes from recording, calm days, filling jars and weekly challenges. Coins come only from calm streaks and buy new bots. Spending never earns anything. This stays on your phone.</p>`, (el) => {
+      sheet.dataset.theme = 'violet';
       $('[data-newgoal]', el).onclick = () => goalForm();
       $('[data-journey]', el).onclick = () => { closeSheet(); view.tab = 'journey'; view.journey = 'levels'; view.jfocus = true; render(); };
       el.querySelectorAll('[data-jar]').forEach((b) => { b.onclick = () => { closeSheet(); jarSheet(b.dataset.jar); }; });
@@ -873,6 +903,33 @@
     return `<div class="path" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${segs}</svg>${items}</div>`;
   }
 
+  /* The 3D road: the screen leaves an empty box, and the one road is moved into it after drawing.
+     Without WebGL the flat winding path is shown instead. */
+  let roadSpec = null;
+  const roadSaved = {};
+  let roadHeight = 0;   // kept while redrawing, so the page does not jump back to the top
+  function roadBox(id, nodes, extra) {
+    roadSpec = Object.assign({ id, nodes }, extra);
+    return '<div class="road3d" data-road3d></div>';
+  }
+  function mountRoad(focus) {
+    const spec = view.tab === 'journey' ? roadSpec : null;
+    if (!spec) { if (window.Nidhi3D) window.Nidhi3D.detachRoad(); return; }
+    const box = $('[data-road3d]');
+    if (roadHeight) box.style.height = roadHeight + 'px';
+    const flat = () => { if (box.isConnected) { box.style.height = ''; box.innerHTML = pathHtml(spec.nodes); if (focus) { const cur = $('.node.current', box); if (cur) cur.scrollIntoView({ block: 'center' }); } } };
+    window.Load3D.core().then(() => {
+      if (!box.isConnected) return;
+      box.addEventListener('roadlost', flat, { once: true });
+      try {
+        window.Nidhi3D.road().attach(box, $('#main'), { id: spec.id, nodes: spec.nodes, bot: data.game.active, sign: data.settings.currency, focusCurrent: focus || spec.celebrate, celebrate: spec.celebrate });
+        spec.celebrate = false;
+        roadHeight = box.offsetHeight;
+      } catch (e) { flat(); }
+    }).catch(flat);
+  }
+  window.addEventListener('resize', () => { if (window.Nidhi3D && view.tab === 'journey') window.Nidhi3D.road().resize(); });
+
   function markCurrent(nodes) {
     const i = nodes.findIndex((n) => n.state === 'locked');
     if (i >= 0) nodes[i].state = 'current';
@@ -913,10 +970,10 @@
     const nodes = [];
     R.forEach((b, i) => {
       const owned = g.owned.includes(b.id), nextOne = i === g.owned.length;
-      nodes.push({ key: 'bot:' + b.id, tall: true, state: i === 0 ? 'start' : owned ? 'earned' : nextOne ? 'current' : 'locked', face: botFace(b.id, !owned), title: owned || nextOne ? b.name : 'Mystery bot', sub: owned ? (g.active === b.id ? 'In your corner' : b.role) : nextOne ? `${Gm.COINS.unlock} coins` : 'Locked' });
+      nodes.push({ key: 'bot:' + b.id, tall: true, kind: 'bot', bot: b.id, state: i === 0 ? 'start' : owned ? 'earned' : nextOne ? 'current' : 'locked', face: botFace(b.id, !owned), title: owned || nextOne ? b.name : 'Mystery bot', sub: owned ? (g.active === b.id ? 'In your corner' : b.role) : nextOne ? `${Gm.COINS.unlock} coins` : 'Locked' });
       if (i > 0 && i % Gm.COINS.boxEvery === 0 && i < R.length - 1) {
         const k = i / Gm.COINS.boxEvery, opened = g.box.opened >= k;
-        nodes.push({ key: 'box:' + k, tall: true, state: opened ? 'earned' : 'locked', face: chestFace(opened), title: 'Treasure box', sub: opened ? 'Opened' : 'Opens here' });
+        nodes.push({ key: 'box:' + k, tall: true, kind: 'chest', state: opened ? 'earned' : 'locked', face: chestFace(opened), title: 'Treasure box', sub: opened ? 'Opened' : 'Opens here' });
       }
     });
     return heroCard() + `<div class="card herocard"><div class="hero-live" data-live data-bot="${me.id}"></div>
@@ -925,22 +982,25 @@
         <a class="btn alt seeall" href="collection.html">See all ${R.length} bots</a></div></div>`
       + walletCard() + boxCard()
       + `<div class="card jhead"><b>Level ${lv.level} · ${lv.title}</b><span>${g.xp} XP · ${lv.next - g.xp} to level ${lv.level + 1}</span><div class="g-xp wide"><i style="width:${pctOf(lv.into, lv.span)}%"></i></div></div>`
-      + pathHtml(nodes);
+      + roadBox('levels', nodes);
   }
 
   function jarPath(g) {
     const saved = S.jarSaved(data, g.id), got = g.doneAt ? g.steps : g.got;
-    const nodes = [{ state: 'start', face: '<span class="flag">' + Ic.svg('flag') + '</span>', title: Ic.text(g.icon) + g.name, sub: 'Start saving' }];
+    const nodes = [{ state: 'start', kind: 'flag', face: '<span class="flag">' + Ic.svg('flag') + '</span>', title: Ic.text(g.icon) + g.name, sub: 'Start saving' }];
     for (let i = 1; i <= g.steps; i++) {
       const st = jarStep(g, i);
-      nodes.push({ key: 'jar:' + g.id + ':' + i, state: st.earned ? 'earned' : 'locked', face: `<span class="medal ${st.earned ? 'on' : ''}"><b>${esc(st.label)}</b></span>`, title: st.done ? 'Jar filled' : compact(st.amount), sub: st.earned ? 'Reached' : 'Locked', left: st.left });
+      nodes.push({ key: 'jar:' + g.id + ':' + i, big: st.done, state: st.earned ? 'earned' : 'locked', face: `<span class="medal ${st.earned ? 'on' : ''}"><b>${esc(st.label)}</b></span>`, title: st.done ? 'Jar filled' : compact(st.amount), sub: st.earned ? 'Reached' : 'Locked', left: st.left });
     }
     markCurrent(nodes);
     for (const n of nodes) if (n.state === 'current') n.sub = `${money(n.left)} to go`;
     const next = nodes.find((n) => n.state === 'current');
+    // Money added since the road was last drawn rains down as coins.
+    const celebrate = roadSaved[g.id] !== undefined && saved > roadSaved[g.id];
+    roadSaved[g.id] = saved;
     return `<div class="card jarhero">${jarHtml(g, true)}<b class="jp">${g.doneAt ? 'Filled' : pctOf(saved, g.target) + '%'}</b><p>${money(saved)} of ${money(g.target)}</p>
       <p class="note">${got} of ${g.steps} milestones · one every ${money(Math.round(g.target / g.steps))}${next ? `. Next in ${money(next.left)}.` : '.'}</p>
-      <div class="actions">${g.doneAt ? '' : `<button class="btn" data-jdep="${g.id}">Add to jar</button>`}<button class="btn alt" data-jedit="${g.id}">Edit jar</button></div></div>` + pathHtml(nodes);
+      <div class="actions">${g.doneAt ? '' : `<button class="btn" data-jdep="${g.id}">Add to jar</button>`}<button class="btn alt" data-jedit="${g.id}">Edit jar</button></div></div>` + roadBox('jar:' + g.id, nodes, { celebrate });
   }
 
   function journeyScreen() {
@@ -970,6 +1030,7 @@
       <h2>${esc(owned || isNext ? b.name : '???')}</h2><p class="sub">${esc(owned || isNext ? b.role : 'A bot you have not met yet')}</p><p class="status ${owned ? 'on' : ''}">${esc(status)}</p>
       <div class="actions">${owned && g.active !== id ? '<button class="btn" data-equip>Put in my corner</button>' : ''}${isNext && !left ? `<button class="btn gold" data-unlock>Unlock · ${Gm.COINS.unlock} coins</button>` : ''}</div></div>`, (el) => {
       const eq = $('[data-equip]', el); if (eq) eq.onclick = () => { Gm.equip(data, id); closeSheet(); commit(); toast(b.name + ' is in your corner'); };
+      const un = $('[data-unlock]', el); if (un) un.onclick = doUnlock;
       const live = $('[data-live]', el);
       if (live && window.Mascot) window.Mascot.mount(live, { bot: id, mood: 'joy' }).then((c) => { if (c && live.isConnected) { liveSheet = c; } else if (c) c.destroy(); });
     });

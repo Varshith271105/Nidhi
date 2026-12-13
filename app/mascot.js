@@ -1,8 +1,7 @@
 /* Your 3D bot. It lives in one corner and idles there (breathing, blinking, hopping now and then). While you type
    an expense it walks along the line you are filling, crying; while you type income or a jar deposit it bounces
    along happily; when you save, it pops up big (confetti for income and savings, tears for spending). The same bot
-   puts on a costume as your streak grows (suit, cape, chest shield, helmet); once complete, a new bot takes over.
-   Drawn by app/vendor/lucy3d.js. It never blocks a tap, except on the bot itself. */
+   Drawn by nidhi3d.js (source in web3d/). It never blocks a tap, except on the bot itself. */
 (function () {
   'use strict';
   const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,7 +29,7 @@
     stage.onclick = (e) => { if (mode !== 'joy' && mode !== 'sad') return; e.stopPropagation(); e.preventDefault(); finish(); };
   }
 
-  // The 3D code is loaded once, after the app is on screen. Lucy's model is a further 3 MB, loaded only if she is shown.
+  // The 3D code is loaded once, after the app is on screen.
   function load() {
     if (loading) return loading;
     build();
@@ -42,10 +41,10 @@
     if (botLoading && loadedId === cfg.bot) return botLoading;
     if (bot3d) { bot3d.destroy(); bot3d = null; }
     const id = loadedId = cfg.bot;
-    botLoading = window.Load3D.glb(id).then((glb) => new Promise((resolve) => {
+    botLoading = new Promise((resolve) => {
       if (id !== cfg.bot) return resolve();
-      const c = window.Lucy3D.create(body, glb, () => { bot3d = c; resolve(); sync(); }, (e) => { fallback(e); resolve(); }, { plain: id !== 'lucy' });
-    })).catch(fallback);
+      const c = window.Nidhi3D.create(body, id, () => { bot3d = c; resolve(); sync(); }, (e) => { fallback(e); resolve(); });
+    }).catch(fallback);
     return botLoading;
   }
   // No emoji stand-in: if the 3D bot cannot load, the mascot stays hidden and tries again a moment later.
@@ -67,7 +66,7 @@
   // Makes the bot exist, with the right colours and costume.
   function ensure() {
     return load().then(() => {
-      if (failed || !window.Lucy3D) return;
+      if (failed || !window.Nidhi3D) return;
       if (!bot3d || loadedId !== cfg.bot) return loadBot();
     }).then(sync);
   }
@@ -106,9 +105,14 @@
     if (mode !== 'idle') return;
     const b = bot();
     if (b) { b.mood('joy'); b.hop(); }
-    caption.textContent = window.Mascot.tapLine ? window.Mascot.tapLine() : 'Hi!';
+    speak(window.Mascot.tapLine ? window.Mascot.tapLine() : 'Hi!', 2200);
+  }
+
+  // Says a line for a moment, then settles.
+  function speak(text, ms) {
+    caption.textContent = text;
     clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { caption.textContent = ''; if (mode === 'idle' && bot()) bot().mood('calm'); }, 2200);
+    tapTimer = setTimeout(() => { caption.textContent = ''; if (mode === 'idle' && bot()) bot().mood('calm'); }, ms);
   }
 
   function off() {
@@ -251,15 +255,15 @@
       show(type === 'income' ? 'joy' : 'sad', text);
       hideTimer = setTimeout(finish, 3500);
     },
-    say(text, ms) { if (stage && mode === 'idle') { caption.textContent = text; setTimeout(() => { if (mode === 'idle') caption.textContent = ''; }, ms || 2500); } },
+    say(text, ms) { if (stage && mode === 'idle') speak(text, ms || 2500); },
     hop() { const b = bot(); if (b && mode === 'idle') b.hop(); },
     /** Puts a 3D bot into any element (the reveal, the hero screen, the collection). Resolves to a controller with play() and destroy(), or null. */
     mount(host, opts) {
       build();
-      return load().then(() => window.Load3D.glb(opts.bot)).then((glb) => {
-        if (failed || !window.Lucy3D || !glb || !host.isConnected) return null;
+      return load().then(() => {
+        if (failed || !window.Nidhi3D || !host.isConnected) return null;
         return new Promise((resolve) => {
-          const c = window.Lucy3D.create(host, glb, () => { c.mood(opts.mood || 'calm'); c.play(true); resolve(c); }, () => resolve(null), { plain: opts.bot !== 'lucy' });
+          const c = window.Nidhi3D.create(host, opts.bot, () => { c.mood(opts.mood || 'calm'); c.play(true); resolve(c); }, () => resolve(null));
           if (!c) resolve(null);
         });
       });

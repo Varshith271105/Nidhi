@@ -2,23 +2,18 @@
    Watches the page, so anything the app draws later is picked up without extra calls. */
 (function () {
   'use strict';
-  const img = (url, alt) => { const i = new Image(); i.src = url; i.alt = alt || ''; i.draggable = false; return i; };
   function bot(el) {
     el.dataset.done = '1';
-    const id = el.dataset.bot;
-    // The pictures are shipped pre-drawn, so they show at once; the live 3D engine only steps in if a file is missing.
-    const still = new Image(); still.alt = ''; still.draggable = false;
-    still.onload = () => { if (el.isConnected) { el.appendChild(still); el.classList.add('ready'); } };
-    still.onerror = live;
-    still.src = 'vendor/stills/' + id + '.webp';
-    return;
-    function live() { drawLive(); }
-    function drawLive() {
-    window.Load3D.core().then(() => window.Load3D.glb(id)).then((glb) => window.Lucy3D.botStill(id, glb))
-      .then((url) => { if (url && el.isConnected) { el.appendChild(img(url)); el.classList.add('ready'); } else el.classList.add('flat'); }).catch(() => el.classList.add('flat'));
-    }
+    window.Load3D.core().then(() => {
+      const url = window.Nidhi3D.botStill(el.dataset.bot);
+      if (!url || !el.isConnected) return el.classList.add('flat');
+      const still = new Image(); still.alt = ''; still.draggable = false; still.src = url;
+      el.appendChild(still); el.classList.add('ready');
+    }).catch(() => el.classList.add('flat'));
   }
-  function sweep() { document.querySelectorAll('.botsnap:not([data-done])').forEach(bot); }
+  // With a hundred bots, each picture waits until its placeholder is near the screen.
+  const near = window.IntersectionObserver ? new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { near.unobserve(e.target); bot(e.target); } }, { rootMargin: '300px' }) : null;
+  function sweep() { document.querySelectorAll('.botsnap:not([data-done]):not([data-seen])').forEach((el) => { if (!near) return bot(el); el.dataset.seen = '1'; near.observe(el); }); }
   let pending = 0;
   new MutationObserver(() => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; sweep(); }); }).observe(document.documentElement, { childList: true, subtree: true });
   sweep();

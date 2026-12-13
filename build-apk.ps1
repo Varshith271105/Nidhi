@@ -73,9 +73,8 @@ Invoke-Tool "$tools\zipalign.exe" -f -p 4 "$build\unsigned.apk" "$build\aligned.
 Invoke-Tool "$tools\apksigner.bat" sign --ks $store --ks-key-alias mymoney --ks-pass "file:$passFile" --out "$dist\$apk" "$build\aligned.apk"
 Invoke-Tool "$tools\apksigner.bat" verify "$dist\$apk"
 
-# Fail loudly if files are not where the app looks for them. The bots are optional: the public source has none.
-$needed = @('assets/index.html')
-if (Test-Path "$root\app\vendor") { $needed += 'assets/vendor/lucy3d.js', 'assets/vendor/lucy-model.js', 'assets/vendor/bots/ironclad.js' }
+# Fail loudly if files are not where the app looks for them.
+$needed = @('assets/index.html', 'assets/nidhi3d.js', 'assets/fonts/' + (Get-ChildItem "$root\app\fonts" -File | Select-Object -First 1).Name)
 $entries = & "$env:JAVA_HOME\bin\jar.exe" tf "$dist\$apk"
 foreach ($need in $needed) {
     if ($entries -notcontains $need) { throw "The APK is missing $need" }

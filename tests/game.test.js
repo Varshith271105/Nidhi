@@ -137,10 +137,10 @@ test('3 calm days pay a few coins, 7 pay 100, each once; a broken streak pays ag
   assert.deepStrictEqual([d.game.p3, d.game.p7], [0, 0]);
 });
 
-test('400 coins unlock the next bot in order, and every 4th opens the treasure box', () => {
+test('100 coins unlock the next bot in order, and every 4th opens the treasure box', () => {
   const d = S.defaults(), g = d.game;
   assert.deepStrictEqual(G.unlock(d), []);               // not enough coins
-  g.coins = 400 * 4 + 50; g.treat = 70000;
+  g.coins = 100 * 4 + 50; g.treat = 70000;
   const names = [];
   for (let i = 0; i < 4; i++) { const ev = G.unlock(d); names.push(ev[0].id); if (i < 3) assert.ok(!ev.some((e) => e.type === 'box')); else assert.ok(ev.some((e) => e.type === 'box' && e.amount === 70000)); }
   assert.deepStrictEqual(names, ['ironclad', 'sentinel', 'thunder', 'jade']);

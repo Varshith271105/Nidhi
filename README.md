@@ -52,14 +52,14 @@ You can share it from the last slide.
 - A **calm day** is a day you open the app and spend nothing
 - Every 3 calm days in a row earn 15 gold coins, and every 7 earn 100
 - Weekly challenges, XP and levels
-- 400 coins unlock the next collectible bot
+- 100 coins unlock the next collectible bot; there are 36, each drawn in code
 - Every 4th bot opens the **treasure box**: money you set aside to spend with no guilt
 
 | Jar milestones | Rewards |
 |---|---|
 | <img src="docs/screenshots/jar-road.jpg" width="240"> | <img src="docs/screenshots/rewards.jpg" width="240"> |
 
-> The 3D bot models are not part of this repository, so a build from here runs without the animated bots.
+The bots, coins and the 3D journey road are drawn in code with [three.js](https://threejs.org) (MIT, see `app/three-LICENSE.txt`). After changing `web3d/`, rebuild with `node web3d/build.mjs <folder-with-node_modules>`.
 
 ### Bills, tasks and reminders
 - Recurring bills and subscriptions: tap **Paid** to record the expense and move to the next date
@@ -109,6 +109,7 @@ Run the tests with `node --test tests/*.test.js`.
 |---|---|
 | `app/` | The app (HTML, CSS, JavaScript) |
 | `android/` | The Android wrapper: notifications, reminders, sharing |
+| `web3d/` | Source of the 3D bots and journey road |
 | `tests/` | Unit tests |
 | `docs/` | Screenshots |
 

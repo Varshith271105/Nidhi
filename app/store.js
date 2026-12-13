@@ -91,7 +91,7 @@
   const cleanText = (v, max) => String(v == null ? '' : v).slice(0, max);
   const cleanCurrency = (v) => String(v || '').replace(/[<>&"']/g, '').slice(0, 3) || '₹';
 
-  const ROSTER_IDS = ['lucy', 'ironclad', 'sentinel', 'thunder', 'jade', 'prowler', 'webranger', 'mystic', 'tinytitan', 'scarlet', 'archer', 'witch', 'synth', 'trickster', 'steelguard', 'starcaptain', 'violettitan'];
+  const rosterIds = () => (typeof module !== 'undefined' && module.exports ? require('./roster.js') : globalThis.Roster).ROSTER.map((b) => b.id);
   /* ---- game progress and savings goals ---- */
   function cleanGame(game) {
     const g = game && typeof game === 'object' ? game : {};
@@ -102,7 +102,7 @@
       return out;
     };
     const date = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
-    const order = ROSTER_IDS, have = Array.isArray(g.owned) ? g.owned : [];
+    const order = rosterIds(), have = Array.isArray(g.owned) ? g.owned : [];
     let n = 1; while (n < order.length && have.includes(order[n])) n++;   // Lucy, then each bot in turn; anything out of order is ignored
     const owned = order.slice(0, n);
     return {

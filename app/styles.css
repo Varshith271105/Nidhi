@@ -188,7 +188,7 @@ button.box.wide { width: calc(100% - 28px); padding: 14px; font-weight: 600; }
 #lucy.idle .who { top: auto; bottom: 0; }
 #lucy.idle .body { pointer-events: auto; cursor: pointer; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)); }
 #lucy.idle .say { position: absolute; left: 100%; bottom: 80%; margin-left: -18px; width: max-content; max-width: 190px; white-space: normal; border-radius: 14px 14px 14px 3px; animation: say-in .25s cubic-bezier(.16, 1, .3, 1); }
-#lucy.draft { --w: 66px; --h: 72px; }
+#lucy.draft { --w: 96px; --h: 108px; }
 #lucy.draft[data-kind="hero"] { --w: 56px; --h: 108px; }
 #lucy.draft .body { font-size: 36px; filter: none; }
 #lucy.draft .say { display: none; }
@@ -387,6 +387,16 @@ button.box.wide { width: calc(100% - 28px); padding: 14px; font-weight: 600; }
 .chip.on { background: var(--accent); color: var(--on); border-color: var(--accent); }
 .jhead { display: flex; flex-direction: column; gap: 2px; padding: 14px; }
 .jhead b { font-size: 18px; } .jhead span { color: var(--muted); }
+/* the 3D journey road: the stage stays on screen while the page scrolls the camera along it */
+.road3d { position: relative; background: #0a0822; }
+.road-stage { position: sticky; top: 0; width: 100%; overflow: hidden; }
+.road-stage canvas { display: block; width: 100%; height: 100%; }
+.road-tag { position: absolute; left: 0; top: 0; display: grid; justify-items: center; min-height: 40px; max-width: 46%; padding: 4px 14px; border: 1px solid #38317a; border-radius: 999px; background: #14113ae0; color: #f3f1ff; font: inherit; }
+.road-tag b { font-size: 13px; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.road-tag span { font-size: 11px; color: #b9b4e6; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.road-tag.earned, .road-tag.start { border-color: #ffc53d; }
+.road-tag.current { border-color: #35e0ff; } .road-tag.current span { color: #35e0ff; font-weight: 700; }
+
 .path { position: relative; margin: 8px 0 12px; }
 .path > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .seg { fill: none; stroke: var(--line); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; vector-effect: non-scaling-stroke; }
@@ -830,7 +840,8 @@ body::before, body::after, #app::before { content: none; animation: none; }
 :root { --a2: #f2b632; --a3: #ffe9a8; --deep: #7a0d12; }
 :root[data-hero="trans"]    { --accent: #e3202b; --a2: #f5b933; --a3: #ffe3a0; --deep: #7a0a12; --bg: #110709; --card: #1d0e11; --line: #4a2024; --muted: #c9a9a6; --mv-red: #e3202b; --mv-deep: #7a0a12; --mv-gold: #f5b933; --mv-ink: #110709; }
 :root[data-hero="stats"]    { --accent: #2f78ff; --a2: #ee2f3a; --a3: #eef4ff; --deep: #0c2f86; --bg: #060d1d; --card: #0e1a36; --line: #25407a; --muted: #a5b6dc; --mv-red: #2f78ff; --mv-deep: #0c2f86; --mv-gold: #ee2f3a; --mv-ink: #060d1d; --income: #7db5ff; --save: #f5b933; }
-:root[data-hero="journey"]  { --accent: #ff8a1f; --a2: #ffc83d; --a3: #ffe7b0; --deep: #8c2a0a; --bg: #140a06; --card: #231209; --line: #5d3115; --muted: #d7b79a; --mv-red: #ff8a1f; --mv-deep: #8c2a0a; --mv-gold: #ffc83d; --mv-ink: #140a06; --on: #1a0a00; }
+:root[data-hero="journey"], #sheet[data-theme="violet"] { --accent: #8b6cff; --a2: #35e0ff; --a3: #d9d4ff; --deep: #2a1f73; --bg: #0a0822; --card: #14113a; --line: #38317a; --muted: #b9b4e6; --mv-red: #8b6cff; --mv-deep: #2a1f73; --mv-gold: #ffc53d; --mv-ink: #0a0822; --on: #0a0822; }
+#sheet[data-theme="violet"] { background: var(--bg); }
 :root[data-hero="accounts"] { --accent: #a35cff; --a2: #c9ced9; --a3: #efe6ff; --deep: #471a8c; --bg: #0a0712; --card: #150f26; --line: #3c2a66; --muted: #b9acd8; --mv-red: #a35cff; --mv-deep: #471a8c; --mv-gold: #c9ced9; --mv-ink: #0a0712; }
 :root[data-hero="planner"]  { --accent: #3fdc5c; --a2: #9a55ff; --a3: #d6ffd9; --deep: #0f6b25; --bg: #06110a; --card: #0e2013; --line: #21532e; --muted: #a3d3ab; --mv-red: #3fdc5c; --mv-deep: #0f6b25; --mv-gold: #9a55ff; --mv-ink: #06110a; --on: #021a08; }
 :root[data-hero="more"]     { --accent: #56b4ff; --a2: #ffcf4a; --a3: #e6f3ff; --deep: #124d8c; --bg: #070d18; --card: #0f1a2e; --line: #28446f; --muted: #a9bddb; --mv-red: #56b4ff; --mv-deep: #124d8c; --mv-gold: #ffcf4a; --mv-ink: #070d18; --on: #031a33; }
@@ -843,7 +854,7 @@ body { background-image:
 #main > * { position: relative; z-index: 1; }
 :root[data-hero="trans"] #main::before   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23f5b933' stroke-opacity='.22' stroke-width='1.4'%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Ccircle cx='100' cy='100' r='62'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Cpath d='M100 12v176M24 56l152 88M24 144l152-88'/%3E%3C/svg%3E"); }
 :root[data-hero="stats"] #main::before   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='1.4'%3E%3Ccircle cx='100' cy='100' r='90'/%3E%3Ccircle cx='100' cy='100' r='68' stroke='%23ee2f3a' stroke-opacity='.4' stroke-width='10'/%3E%3Ccircle cx='100' cy='100' r='46'/%3E%3Cpath d='M100 62l9 24 26 1-21 16 8 25-22-15-22 15 8-25-21-16 26-1z'/%3E%3C/svg%3E"); }
-:root[data-hero="journey"] #main::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23ffc83d' stroke-opacity='.3' stroke-width='1.2' stroke-dasharray='3 5'%3E%3Ccircle cx='100' cy='100' r='92'/%3E%3Ccircle cx='100' cy='100' r='70' stroke-dasharray='none'/%3E%3Ccircle cx='100' cy='100' r='48'/%3E%3Cpath d='M100 8l40 92-40 92-40-92zM8 100l92-40 92 40-92 40z' stroke-dasharray='none'/%3E%3C/svg%3E"); }
+:root[data-hero="journey"] #main::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%238b6cff' stroke-opacity='.3' stroke-width='1.2' stroke-dasharray='3 5'%3E%3Ccircle cx='100' cy='100' r='92'/%3E%3Ccircle cx='100' cy='100' r='70' stroke-dasharray='none'/%3E%3Ccircle cx='100' cy='100' r='48'/%3E%3Cpath d='M100 8l40 92-40 92-40-92zM8 100l92-40 92 40-92 40z' stroke-dasharray='none'/%3E%3C/svg%3E"); }
 :root[data-hero="accounts"] #main::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23c9ced9' stroke-opacity='.2' stroke-width='1.4'%3E%3Cpath d='M20 60l40-30 40 30-40 30zM100 60l40-30 40 30-40 30zM60 90l40-30 40 30-40 30zM20 120l40-30 40 30-40 30zM100 120l40-30 40 30-40 30z'/%3E%3C/svg%3E"); }
 :root[data-hero="planner"] #main::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%239a55ff' stroke-opacity='.32' stroke-width='1.5'%3E%3Cpath d='M10 120l50-90 40 70 30-50 60 100z'/%3E%3Cpath d='M60 30l40 70M100 100l30-50' stroke='%233fdc5c' stroke-opacity='.3'/%3E%3C/svg%3E"); }
 :root[data-hero="more"] #main::before    { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%2356b4ff' stroke-opacity='.4' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M118 8L64 104h40l-22 88 68-110h-44z'/%3E%3C/svg%3E"); }
@@ -1090,3 +1101,34 @@ body { background-image:
 .emoji .ic.co { width: 28px; height: 28px; }
 .iconpick button .ic.co { width: 32px; height: 32px; }
 .jar .jar-ico .ic.co { width: 1.15em; height: 1.15em; } .jar-ico-lg .ic.co, .st-emoji .ic.co { width: 1.1em; height: 1.1em; }
+
+/* ---- depth: thick coins, solid charts, the level ring ---- */
+.coin, .coin.big, .coin.huge { border: 1px solid #a8690a; box-shadow: 0 2px 0 #a8690a, inset 0 0 0 2px #ffe27a, inset 0 0 0 3px #c98a12; }
+.coin.huge { border-width: 2px; box-shadow: 0 6px 0 #a8690a, inset 0 0 0 5px #ffe27a, inset 0 0 0 7px #c98a12, 0 0 28px #ffc53d88; }
+.pie-side { filter: brightness(.5) saturate(1.1); pointer-events: none; }
+.vz-cap { filter: brightness(1.45); }
+.vz-rt u, .bars i { background-image: linear-gradient(180deg, #fff6 0%, #fff0 45%, #0004 100%); box-shadow: inset -3px 0 0 #0004; }
+.vz-rt { height: 16px; border-radius: 8px; } .vz-rt u { border-radius: 8px; }
+.lvring { --p: 0; width: 132px; height: 132px; margin: 16px auto 0; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#35e0ff, #8b6cff calc(var(--p) * .5%), #ffc53d calc(var(--p) * 1%), #262062 0); box-shadow: 0 0 26px #8b6cff66; }
+.lvring div { width: 108px; height: 108px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--card); }
+.lvring small { color: var(--muted); font-size: 12px; } .lvring b { font-size: 40px; line-height: 1.05; }
+.lvsub { display: grid; justify-items: center; padding: 8px 14px 0; } .lvsub b { font-size: 18px; } .lvsub span { color: var(--muted); font-size: 13px; }
+.medal3d { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 2px dashed var(--line); }
+.quest.won .medal3d { border: 1px solid #a8690a; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffc53d 55%, #d98e12); color: #5a3500; box-shadow: 0 3px 0 #a8690a, 0 0 14px #ffc53d77; }
+
+/* one coin everywhere: the chosen currency's sign, as on the 3D road */
+.coin::after { content: var(--coin-sign, "\20B9"); font-weight: 900; color: #8a5200; }
+
+
+/* 3D jars: the picture or live canvas replaces the flat glass; the icon stays on top */
+.jar.has3d { position: relative; }
+.jar.has3d .jar-lid { visibility: hidden; }
+.jar.has3d .jar-glass { border-color: transparent; background: none; box-shadow: none; overflow: visible; position: relative; z-index: 1; }
+.jar.has3d .jar-liquid, .jar.has3d .jar-glass::after { display: none; }
+.jar.has3d .j3 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.jar.has3d .jar-ico { top: 24%; opacity: 1; filter: drop-shadow(0 2px 3px #000c); }
+.jar.big.has3d { width: 190px; height: 246px; }
+.jar.done.has3d { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--jc) 60%, transparent)); }
+.jars .jarcard .jar.has3d { width: 68px; height: 88px; }
+.road-tag { transition: opacity .28s, visibility .28s; }
+.road-tag.off { opacity: 0; visibility: hidden; pointer-events: none; }

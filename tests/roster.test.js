@@ -5,18 +5,21 @@ const path = require('node:path');
 const S = require('../app/store.js');
 const { ROSTER } = require('../app/roster.js');
 
-test('every bot in the roster has its own 3D model and a unique id and name', () => {
+test('every bot has a unique id, name and colour', () => {
   assert.strictEqual(new Set(ROSTER.map((b) => b.id)).size, ROSTER.length);
   assert.strictEqual(new Set(ROSTER.map((b) => b.name)).size, ROSTER.length);
-  assert.ok(!ROSTER.some((b) => /benny/i.test(b.name)));
-  // the public source carries no bot models, so there is nothing more to check there
-  if (!fs.existsSync(path.join(__dirname, '..', 'models'))) return;
-  for (const b of ROSTER.slice(1)) {
-    const glb = path.join(__dirname, '..', 'models', b.id + '.glb');
-    assert.ok(fs.existsSync(glb), b.id + ' model missing');
-    assert.strictEqual(fs.readFileSync(glb).subarray(0, 4).toString(), 'glTF');
-    assert.ok(fs.existsSync(path.join(__dirname, '..', 'app', 'vendor', 'bots', b.id + '.js')), b.id + ' bundle missing');
+  for (const b of ROSTER) assert.match(b.color, /^#[0-9a-f]{6}$/i, b.id);
+});
+
+test('every bot has its own hero drawn in the 3D code, and the built file is in the app', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'web3d', 'heroes.js'), 'utf8');
+  const parts = fs.readFileSync(path.join(__dirname, '..', 'web3d', 'legends.js'), 'utf8');
+  for (const b of ROSTER) {
+    if (!b.look) { assert.ok(source.includes('\n  ' + b.id + '(hero) {'), b.id + ' is not drawn'); continue; }
+    assert.ok(parts.includes('\n  ' + b.look.head + '(c) {'), b.id + ': no headgear ' + b.look.head);
+    for (const item of [b.look.right, b.look.left].filter(Boolean)) assert.ok(parts.includes('\n  ' + item + '(c, side) {'), b.id + ': no item ' + item);
   }
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'app', 'nidhi3d.js')));
 });
 
 test('a backup keeps all bots in roster order, and the store knows the same order', () => {
@@ -24,4 +27,11 @@ test('a backup keeps all bots in roster order, and the store knows the same orde
   const back = S.normalize(JSON.parse(JSON.stringify(d)));
   assert.deepStrictEqual(back.game.owned, ROSTER.map((b) => b.id));
   assert.strictEqual(back.game.active, ROSTER[5].id);
+});
+
+test('after the first seventeen the ranks rise in order, and every bot has a head of its own', () => {
+  assert.strictEqual(ROSTER.length, 36);
+  const ranked = ROSTER.filter((b) => b.look), tiers = ROSTER.map((b) => (b.look ? b.look.tier : 0));
+  assert.deepStrictEqual(tiers, [...tiers].sort((a, b) => a - b));
+  assert.strictEqual(new Set(ranked.map((b) => b.look.head)).size, ranked.length);
 });

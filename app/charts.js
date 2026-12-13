@@ -88,7 +88,9 @@
         return `<path d="${d}" fill="${c}" fill-rule="evenodd" class="vz-hit" tabindex="0" role="button" ${tip(it.label, money(it.amount), (it.share * 100).toFixed(1) + '%')} data-key="${esc(it.key)}"/>`;
       }).join('');
       const legend = top.map((it, i) => `<div class="vz-lg"><i style="background:${col(i)}"></i><span>${esc(it.label.length > 16 ? it.label.slice(0, 15) + '…' : it.label)}</span><b>${(it.share * 100).toFixed(0)}%</b></div>`).join('');
-      return `<div class="vz-donut"><svg viewBox="0 0 240 224" role="img" aria-label="Donut chart">${arcs}<text x="${cx}" y="${cy - 2}" text-anchor="middle" class="vz-cm">${esc(totalLabel[0])}</text><text x="${cx}" y="${cy + 16}" text-anchor="middle" class="vz-cs">${esc(totalLabel[1])}</text></svg><div class="vz-legend">${legend}</div></div>`;
+      // the ring's side: the same arcs, darker and lower, without any of their taps
+      const depth = arcs.replace(/ class="vz-hit" tabindex="0" role="button"[^>]*\/>/g, '/>');
+      return `<div class="vz-donut"><svg viewBox="0 0 240 236" role="img" aria-label="Donut chart"><g class="pie-side" transform="translate(0 10)" aria-hidden="true">${depth}</g>${arcs}<text x="${cx}" y="${cy - 2}" text-anchor="middle" class="vz-cm">${esc(totalLabel[0])}</text><text x="${cx}" y="${cy + 16}" text-anchor="middle" class="vz-cs">${esc(totalLabel[1])}</text></svg><div class="vz-legend">${legend}</div></div>`;
     }
 
     /** Ranked horizontal bars (HTML, so they are tappable rows). */
@@ -106,7 +108,10 @@
         return `<rect x="${(x - w - 1).toFixed(1)}" y="${y(b.v).toFixed(1)}" width="${w.toFixed(1)}" height="${(T + PH - y(b.v)).toFixed(1)}" rx="2" fill="var(--income)" class="vz-hit" ${tip(b.long, 'Income ' + money(b.v))}/>`
           + `<rect x="${(x + 1).toFixed(1)}" y="${y(exp[i].v).toFixed(1)}" width="${w.toFixed(1)}" height="${(T + PH - y(exp[i].v)).toFixed(1)}" rx="2" fill="var(--expense)" class="vz-hit" ${tip(b.long, 'Spent ' + money(exp[i].v))}/>`;
       }).join('');
-      return `<svg class="vz-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Income and spending by period">${grid(top)}${cols}${xlabels(inc, every(n))}</svg><div class="vz-legend row2"><div class="vz-lg"><i style="background:var(--income)"></i><span>Income</span></div><div class="vz-lg"><i style="background:var(--expense)"></i><span>Spent</span></div></div>`;
+      // each column is a little tower: a shaded right side and a lit top
+      const tower = (v, x, fill) => { const h = T + PH - y(v); return h < 1 ? '' : `<rect x="${(x + w * 0.62).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(w * 0.38).toFixed(1)}" height="${h.toFixed(1)}" fill="#000" opacity=".28" pointer-events="none"/><ellipse cx="${(x + w / 2).toFixed(1)}" cy="${y(v).toFixed(1)}" rx="${(w / 2).toFixed(1)}" ry="${(w / 4.5).toFixed(1)}" fill="${fill}" class="vz-cap" pointer-events="none"/>`; };
+      const caps = inc.map((b, i) => { const x = L + bw * (i + 0.5); return tower(b.v, x - w - 1, 'var(--income)') + tower(exp[i].v, x + 1, 'var(--expense)'); }).join('');
+      return `<svg class="vz-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Income and spending by period">${grid(top)}${cols}${caps}${xlabels(inc, every(n))}</svg><div class="vz-legend row2"><div class="vz-lg"><i style="background:var(--income)"></i><span>Income</span></div><div class="vz-lg"><i style="background:var(--expense)"></i><span>Spent</span></div></div>`;
     }
 
     /** One line over time, per period or as a running total. */

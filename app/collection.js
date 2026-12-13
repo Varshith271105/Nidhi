@@ -13,11 +13,8 @@
     const i = Number(host.dataset.i), b = R[i];
     if (live.has(i)) return;
     live.set(i, null);
-    window.Load3D.glb(b.id).then((glb) => {
-      if (!live.has(i)) return;
-      const c = window.Lucy3D.create(host, glb, () => { c.mood(mood); c.play(true); }, () => { host.textContent = 'Needs WebGL'; }, { plain: b.id !== 'lucy' });
-      if (c) { live.set(i, c); host.onclick = () => c.hop(); }
-    }).catch(() => { host.textContent = 'Could not load'; live.delete(i); });
+    const c = window.Nidhi3D.create(host, b.id, () => { c.mood(mood); c.play(true); }, () => { host.textContent = 'Needs WebGL'; });
+    if (c) { live.set(i, c); host.onclick = () => c.hop(); } else live.delete(i);
   }
   function stop(host) {
     const i = Number(host.dataset.i), c = live.get(i);

@@ -1,6 +1,6 @@
 /* The game layer: XP and levels, a calm-day streak that earns gold coins, weekly challenges, the bot roster you unlock with
    those coins, the guilt-free treasure box, savings goals, and the figures behind the "what does this do to my month" strip.
-   A calm day is a day you open the app and record no spending. 3 calm days in a row pay a few coins, 7 pay 100. 400 coins
+   A calm day is a day you open the app and record no spending. 3 calm days in a row pay a few coins, 7 pay 100. 100 coins
    unlock the next bot, and every 4th bot opens the treasure box: money that is yours to spend with no guilt. No DOM access, so it is testable. */
 (function (root) {
   'use strict';
@@ -10,7 +10,7 @@
   const TITLES = ['Starter', 'Tracker', 'Saver', 'Planner', 'Strategist', 'Wealth Builder', 'Money Master'];
   const R = node ? require('./roster.js') : root.Roster;
   const ROSTER = R.ROSTER;
-  const COINS = { three: 15, week: 100, unlock: 400, boxEvery: 4 };
+  const COINS = { three: 15, week: 100, unlock: 100, boxEvery: 4 };
   const XP = { milestone: 20, entry: 5, entriesPerDay: 3, firstOfDay: 10, calm: 10, streak: 30, challenge: 50, goal: 100 };
 
   const addDays = (date, n) => { const d = S.parseDate(date); d.setDate(d.getDate() + n); return S.ymd(d); };
