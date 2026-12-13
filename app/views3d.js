@@ -4,8 +4,9 @@
   'use strict';
   function bot(el) {
     el.dataset.done = '1';
-    window.Load3D.core().then(() => {
-      const url = window.Nidhi3D.botStill(el.dataset.bot);
+    const ready = window.BOT_STILLS && window.BOT_STILLS[el.dataset.bot];
+    (ready ? Promise.resolve() : window.Load3D.core()).then(() => {
+      const url = ready || window.Nidhi3D.botStill(el.dataset.bot);
       if (!url || !el.isConnected) return el.classList.add('flat');
       const still = new Image(); still.alt = ''; still.draggable = false; still.src = url;
       el.appendChild(still); el.classList.add('ready');

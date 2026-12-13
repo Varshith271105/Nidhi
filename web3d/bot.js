@@ -15,7 +15,7 @@ export function makeBot(id) {
   head.position.y = 0.4; root.add(head); bot.add(root);
   const hero = { root, head, arms: [], hands: [], feet: [], floats: [], spin: [], cape: null, face: () => {} };
   if (who.look) legend(hero, who); else HEROES[who.id](hero);
-  sculpt(head);
+  if (!hero.noSculpt) sculpt(head);
   footGlow(hero, who.color);
   const tear = std('#6cc4ff', 0.1, 0.15, { emissive: '#2a7fd0', emissiveIntensity: 0.6 });
   const tears = Array.from({ length: 8 }, (_, i) => { const d = mesh(new THREE.SphereGeometry(0.05, 10, 10), tear, head); d.userData = { side: i % 2 ? 1 : -1, offset: Math.floor(i / 2) / 4 }; d.visible = false; return d; });
@@ -101,6 +101,7 @@ export function create(host, id, onReady, onFail) {
     bot.rotation.y = s.walk || s.air ? facing : still ? 0.3 : facing + Math.sin(s.t * 0.9) * 0.22;
     bot.rotation.z = still || !s.walk || s.air ? 0 : Math.sin(s.t * 8) * 0.09;   // waddle
     renderer.render(world.scene, world.camera);
+    if (host.style.backgroundImage) host.style.backgroundImage = '';   // the waiting picture has done its job
   }
   function size() {
     const w = Math.max(host.clientWidth, 1), h = Math.max(host.clientHeight, 1);
@@ -131,6 +132,7 @@ export function create(host, id, onReady, onFail) {
 let studio = null;
 const stills = new Map();
 export function botStill(id) {
+  if (window.BOT_STILLS && window.BOT_STILLS[id]) return window.BOT_STILLS[id];   // drawn ahead of time by stills.mjs
   if (stills.has(id)) return stills.get(id);
   if (!studio) {
     try {

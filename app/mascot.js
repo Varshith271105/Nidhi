@@ -36,6 +36,10 @@
     loading = window.Load3D.core().catch(fallback);
     return loading;
   }
+  function waiting(host, id) {
+    const url = window.BOT_STILLS && window.BOT_STILLS[id];
+    if (url) Object.assign(host.style, { backgroundImage: 'url("' + url + '")', backgroundSize: 'auto 100%', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' });
+  }
   let botLoading = null, loadedId = '';
   function loadBot() {
     if (botLoading && loadedId === cfg.bot) return botLoading;
@@ -65,6 +69,8 @@
 
   // Makes the bot exist, with the right colours and costume.
   function ensure() {
+    build();
+    if (!bot3d && !failed) waiting(body, cfg.bot);
     return load().then(() => {
       if (failed || !window.Nidhi3D) return;
       if (!bot3d || loadedId !== cfg.bot) return loadBot();
@@ -259,6 +265,7 @@
     hop() { const b = bot(); if (b && mode === 'idle') b.hop(); },
     /** Puts a 3D bot into any element (the reveal, the hero screen, the collection). Resolves to a controller with play() and destroy(), or null. */
     mount(host, opts) {
+      waiting(host, opts.bot);
       build();
       return load().then(() => {
         if (failed || !window.Nidhi3D || !host.isConnected) return null;

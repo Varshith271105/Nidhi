@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mesh, std, glow, coin, paint } from './kit.js';
+import { drawLucy } from './lucy.js';
 
 const R = 0.62;                       // head radius
 const PI = Math.PI;
@@ -200,13 +201,9 @@ export { R, gloss, soft, sph, box, cyl, cone, tor, cap, rot, extrude, star, poly
 
 /* ---------- the first seventeen, each drawn by hand ---------- */
 export const HEROES = {
-  // the first friend: white and violet armour, a coin for an antenna
+  // the first friend: drawn in her own file
   lucy(hero) {
-    const m = body(hero, { main: '#e9e6ff', dark: '#2c2270', trim: '#7a55ff' });
-    warHelm(hero, m.main, m.trim, '#35e0ff', { crest: false });
-    cyl(0.026, 0.026, 0.32, m.trim, hero.head, 0, 0.74, 0);
-    const c = coin(0.36); c.position.y = 1.04; hero.head.add(c); hero.spin.push(c);
-    emblem(hero, poly(0.075, 12), '#ffd34d');
+    drawLucy(hero);
   },
   // the forge engineer: copper and gold, goggles pushed up, a great wrench
   ironclad(hero) {

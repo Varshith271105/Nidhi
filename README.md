@@ -59,7 +59,7 @@ You can share it from the last slide.
 |---|---|
 | <img src="docs/screenshots/jar-road.jpg" width="240"> | <img src="docs/screenshots/rewards.jpg" width="240"> |
 
-The bots, coins and the 3D journey road are drawn in code with [three.js](https://threejs.org) (MIT, see `app/three-LICENSE.txt`). After changing `web3d/`, rebuild with `node web3d/build.mjs <folder-with-node_modules>`.
+The bots, coins and the 3D journey road are drawn in code with [three.js](https://threejs.org) (MIT, see `app/three-LICENSE.txt`). After changing `web3d/`, rebuild with `node web3d/build.mjs <folder-with-node_modules>`, then redraw the bot pictures with `node web3d/stills.mjs`.
 
 ### Bills, tasks and reminders
 - Recurring bills and subscriptions: tap **Paid** to record the expense and move to the next date

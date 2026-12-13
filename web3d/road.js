@@ -250,7 +250,7 @@ export function createRoad() {
       tags.forEach((x) => x.remove());
       tags = nodes.map((n) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'road-tag ' + n.state;
+        b.type = 'button'; b.className = 'road-tag off ' + n.state;
         if (n.key) b.dataset.node = n.key;
         const name = document.createElement('b'), sub = document.createElement('span');
         name.textContent = n.title; sub.textContent = n.sub; b.append(name, sub);

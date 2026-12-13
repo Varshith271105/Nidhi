@@ -35,3 +35,8 @@ test('after the first seventeen the ranks rise in order, and every bot has a hea
   assert.deepStrictEqual(tiers, [...tiers].sort((a, b) => a - b));
   assert.strictEqual(new Set(ranked.map((b) => b.look.head)).size, ranked.length);
 });
+
+test('every bot has a picture drawn ahead of time, so lists never wait for the 3D engine', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'app', 'bot-stills.js'), 'utf8');
+  for (const b of ROSTER) assert.ok(source.includes('"' + b.id + '":"data:image/webp;base64,'), b.id + ' has no picture: run web3d/stills.mjs');
+});
