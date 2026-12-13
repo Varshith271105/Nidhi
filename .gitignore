@@ -1,0 +1,17 @@
+# signing keys and build output
+keys/
+build/
+dist/
+
+# personal screenshots, backups and local notes
+sample/
+previews/
+reference/
+mymoney-*
+PRODUCT.md
+.claude/
+
+# 3D bot models and the tools that build them (not for publishing)
+app/vendor/
+models/
+lucy/

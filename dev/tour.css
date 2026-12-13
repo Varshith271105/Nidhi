@@ -1,0 +1,19 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: radial-gradient(70% 60% at 50% 30%, #1d1260, #07041f 78%); color: #f7f4ff; font: 15px/1.5 system-ui, Roboto, sans-serif; }
+.tour { display: grid; grid-template-columns: 250px 420px minmax(240px, 340px); gap: 32px; justify-content: center; align-items: start; padding: 24px 20px; min-height: 100vh; }
+.steps { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 24px; }
+.steps button { text-align: left; padding: 10px 14px; border-radius: 12px; border: 1px solid #3a2f8f; background: #1a1250; color: #cfc9f5; font: inherit; cursor: pointer; }
+.steps button b { color: #6ee7ff; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.steps button[aria-current="step"] { background: #6ee7ff; color: #06142a; border-color: #6ee7ff; }
+.steps button[aria-current="step"] b { color: #06142a; }
+.steps button:focus-visible, .words button:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
+.phone { width: 396px; height: min(844px, calc(100vh - 48px)); border-radius: 46px; overflow: hidden; box-shadow: 0 0 0 9px #0c0824, 0 0 0 11px #3a2f8f, 0 30px 80px rgba(0, 0, 0, .6), 0 0 90px rgba(110, 231, 255, .14); position: sticky; top: 24px; }
+.phone iframe { width: 100%; height: 100%; border: 0; display: block; background: #0b0b0d; }
+.words { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.words h1 { font-size: 26px; line-height: 1.15; text-wrap: balance; }
+.words p { color: #cfc9f5; max-width: 38ch; }
+.words .nav { display: flex; gap: 8px; margin-top: 6px; }
+.words button { padding: 12px 18px; border-radius: 12px; border: 1px solid #3a2f8f; background: #1a1250; color: #f7f4ff; font: inherit; font-weight: 600; cursor: pointer; }
+.words button.go { background: #ffd34d; color: #2b1f00; border-color: #ffd34d; }
+@media (max-width: 1100px) { .tour { grid-template-columns: 420px 1fr; } .steps { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; position: static; } }
+@media (max-width: 760px) { .tour { grid-template-columns: 1fr; justify-items: center; } .phone { position: static; } .words { position: static; } }
