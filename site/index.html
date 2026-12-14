@@ -41,7 +41,7 @@
   <div class="scene" id="scene" aria-hidden="true">
     <div class="rig" id="rig">
       <div class="coins" id="coins"></div>
-      <div class="phone hero-phone"><div class="screen"><img src="shots/daily.jpg" width="473" height="938" alt=""></div></div>
+      <div class="phone hero-phone"><div class="screen"><img src="shots/daily.jpg" width="780" height="1688" alt=""></div></div>
       <div class="hero-bot" id="heroBot"></div>
     </div>
   </div>
@@ -51,7 +51,7 @@
   <div class="walk-pin">
     <div class="walk-words">
       <h2>The whole app, live</h2>
-      <p class="lead">The real Nidhi with made-up sample data. Keep scrolling and it walks you through.</p>
+      <p class="lead">The real Nidhi with made-up sample data. Scroll to be walked through, or tap the phone and use it.</p>
       <ol class="steps">
       <li data-step="launch"><h3>It opens with a signature</h3><p>A pen writes the N, the gold fills in and the gem drops onto it. Then the app is ready, with nothing to sign up for.</p></li>
       <li data-step="home"><h3>Your month at a glance</h3><p>Earned, spent, saved and left, your calm streak with its gold coins, and your savings jars.</p></li>
@@ -59,14 +59,14 @@
       <li data-step="earned"><h3>Money comes in</h3><p>The mood flips to sunrise. Save the entry and the screen bursts with confetti.</p></li>
       <li data-step="saved"><h3>Money goes into a jar</h3><p>Saving has its own gold vault. It is never counted as spending.</p></li>
       <li data-step="stats"><h3>See where it went</h3><p>Pie, bars, blocks, trend and calendar charts, with hints on where you can cut back.</p></li>
-      <li data-step="journey"><h3>Walk your journey road</h3><p>Days with no spending are calm days. They pay gold coins, and coins move you along a 3D road.</p></li>
+      <li data-step="journey"><h3>Walk your journey road</h3><p>Days with no spending are calm days. They pay gold coins, and coins move you along your road, one milestone at a time.</p></li>
       <li data-step="planner"><h3>Never miss a bill</h3><p>Tap Paid on a bill and Nidhi records the expense and moves it to the next date.</p></li>
       <li data-step="accounts"><h3>Every account in one place</h3><p>Cash, bank and cards, with what you own, what you owe and what is left.</p></li>
     </ol>
-      <div class="dots" id="dots"></div>
+      <p class="now" id="now" aria-hidden="true"></p>
     </div>
     <div class="phone live" id="livePhone">
-      <div class="screen"><iframe id="app" title="Nidhi app demo" tabindex="-1"></iframe></div>
+      <div class="screen"><div class="frame"><iframe id="app" title="Nidhi app demo"></iframe></div></div>
     </div>
   </div>
 </section>
@@ -75,14 +75,14 @@
   <div class="gallery-pin">
     <h2>Built for real life</h2>
     <div class="rail" id="rail">
-      <figure><div class="phone"><div class="screen"><img src="shots/add-expense.jpg" width="473" height="938" alt="Entry in seconds"></div></div><figcaption><b>Entry in seconds</b>Own keypad, one-tap amounts and bookmarks.</figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img src="shots/stats-pie.jpg" width="473" height="938" alt="Charts you can share"></div></div><figcaption><b>Charts you can share</b>Save any chart as an image.</figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img src="shots/recap-top.jpg" width="473" height="938" alt="Monthly recap"></div></div><figcaption><b>Monthly recap</b>Your month told as a short story.</figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img src="shots/jar-road.jpg" width="473" height="938" alt="Savings jars"></div></div><figcaption><b>Savings jars</b>Each goal gets its own road of milestones.</figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img src="shots/rewards.jpg" width="473" height="938" alt="Rewards"></div></div><figcaption><b>Rewards</b>Calm days, weekly challenges, XP and levels.</figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img src="shots/reminders.jpg" width="473" height="938" alt="Gentle reminders"></div></div><figcaption><b>Gentle reminders</b>Nightly tracking, bills and tasks.</figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img src="shots/icons.jpg" width="473" height="938" alt="Your categories"></div></div><figcaption><b>Your categories</b>Colour icons or any emoji.</figcaption></figure>
-      <figure><div class="phone"><div class="screen"><img src="shots/more.jpg" width="473" height="938" alt="Your data"></div></div><figcaption><b>Your data</b>Back up, restore, import Excel or CSV, export PDF.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/add-expense.jpg" width="780" height="1688" alt="Entry in seconds"></div></div><figcaption><b>Entry in seconds</b>Own keypad, one-tap amounts and bookmarks.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/stats-pie.jpg" width="780" height="1688" alt="Charts you can share"></div></div><figcaption><b>Charts you can share</b>Save any chart as an image.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/recap-top.jpg" width="780" height="1688" alt="Monthly recap"></div></div><figcaption><b>Monthly recap</b>Your month told as a short story.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/jar-road.jpg" width="780" height="1688" alt="Journey road"></div></div><figcaption><b>Journey road</b>Calm days and coins move you past bots and treasure.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/rewards.jpg" width="780" height="1688" alt="Rewards"></div></div><figcaption><b>Rewards</b>Calm days, weekly challenges, XP and levels.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/reminders.jpg" width="780" height="1688" alt="Gentle reminders"></div></div><figcaption><b>Gentle reminders</b>Nightly tracking, bills and tasks.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/icons.jpg" width="780" height="1688" alt="Your categories"></div></div><figcaption><b>Your categories</b>Colour icons or any emoji.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/more.jpg" width="780" height="1688" alt="Your data"></div></div><figcaption><b>Your data</b>Back up, restore, import Excel or CSV, export PDF.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -142,7 +142,10 @@
   <h2>Talk to me</h2>
   <p class="lead">A bug, an idea, or just how your month went.</p>
   <form id="form">
-    <label>Your name<input name="name" required autocomplete="name"></label>
+    <div class="pair">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email (optional, for a reply)<input name="email" type="email" autocomplete="email"></label>
+    </div>
     <label>Message<textarea name="message" rows="2" required></textarea></label>
     <p class="actions" id="send"></p>
     <p id="formNote" class="fine" aria-live="polite"></p>
@@ -153,12 +156,12 @@
 
 <footer>Nidhi. All screens use made-up sample data.</footer>
 
-<script src="config.js"></script>
-<script src="app/store.js"></script>
-<script src="app/roster.js"></script>
-<script src="app/bot-stills.js"></script>
-<script src="app/nidhi3d.js"></script>
-<script src="demo.js"></script>
-<script src="site.js"></script>
+<script defer src="config.js"></script>
+<script defer src="app/store.js"></script>
+<script defer src="app/roster.js"></script>
+<script defer src="app/bot-stills.js"></script>
+<script defer src="app/nidhi3d.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="site.js"></script>
 </body>
 </html>

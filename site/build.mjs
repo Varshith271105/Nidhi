@@ -15,7 +15,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'download'), { recursive: true });
 for (const f of ['index.html', 'site.css', 'site.js', 'config.js', 'mark.svg']) put('site/' + f, f);
 cpSync(join(root, 'app'), join(out, 'app'), { recursive: true, filter: (src) => !src.startsWith(join(root, 'app', 'vendor')) });
-put('docs/screenshots', 'shots');
+put('site/shots', 'shots');   // taken from the current app at 390x844, twice the pixels
 
 // The sample data is the tests' own, turned into a browser script.
 const demo = readFileSync(join(root, 'tests', 'demo-data.js'), 'utf8');
