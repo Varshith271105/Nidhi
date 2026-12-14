@@ -112,6 +112,7 @@ Run the tests with `node --test tests/*.test.js`.
 | `web3d/` | Source of the 3D bots and journey road |
 | `tests/` | Unit tests |
 | `docs/` | Screenshots |
+| `site/` | Promotional website: `node site/build.mjs` writes it to `dist/site/` |
 
 The signing key is created in `keys/` on your first build. Back it up and never publish it:
 updates must be signed with the same key.

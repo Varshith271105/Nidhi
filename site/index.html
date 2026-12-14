@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nidhi: your money, kept safe on your phone</title>
+<meta name="description" content="Nidhi is an offline money manager for Android. No account, no ads, no internet permission.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="loading">
+
+<div id="loader" aria-hidden="true"><svg viewBox="24 22 60 60">
+<defs><linearGradient id="lgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7ae"/><stop offset="1" stop-color="#c8901f"/></linearGradient>
+<linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cf6b"/><stop offset="1" stop-color="#b57a12"/></linearGradient>
+<linearGradient id="lgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#e3ac3a"/></linearGradient>
+<linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9fff0"/><stop offset="1" stop-color="#2fc7a5"/></linearGradient></defs>
+<g class="sp-mark"><g class="sp-fill"><path fill="url(#lgL)" d="M35,33 H45 V75 H35 Z"/><path fill="url(#lgR)" d="M63,47 H73 V75 H63 Z"/><path fill="url(#lgD)" d="M35,33 L45.6,33 L73,75 L62.4,75 Z"/></g>
+<path class="sp-pen p1" pathLength="1" d="M40,75 V35.5"/><path class="sp-pen p2" pathLength="1" d="M40.3,33 L67.7,75"/><path class="sp-pen p3" pathLength="1" d="M68,75 V47"/></g>
+<g class="sp-gem"><path fill="url(#lgG)" d="M68,28.5 L75.5,36 L68,43.5 L60.5,36 Z"/><path fill="#fff" opacity=".4" d="M68,28.5 L71.5,36 L68,43.5 L64.5,36 Z"/></g></svg>
+<b>Nidhi</b><span>Your money, kept safe on this phone</span></div>
+
+<header class="top">
+  <a class="brand" href="#hero"><img src="mark.svg" alt="">Nidhi</a>
+  <nav aria-label="Sections">
+    <a href="#walk">Walkthrough</a><a href="#features">Features</a><a href="#bots">Bots</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn small" href="#download">Get the app</a>
+</header>
+
+<main>
+<section id="hero" class="hero">
+  <div class="hero-words">
+    <h1><span>Your money,</span><span>kept safe on</span><span>this phone.</span></h1>
+    <p>Nidhi is an offline money manager for Android. Track what you earn, spend and save. No account, no ads, and no internet permission.</p>
+    <p class="actions">
+      <a class="btn" href="#download">Download the APK</a>
+      <a class="btn ghost" href="#walk">Watch it work</a>
+    </p>
+  </div>
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="rig" id="rig">
+      <div class="coins" id="coins"></div>
+      <div class="phone hero-phone"><div class="screen"><img src="shots/daily.jpg" width="473" height="938" alt=""></div></div>
+      <div class="hero-bot" id="heroBot"></div>
+    </div>
+  </div>
+</section>
+
+<section id="walk" class="walk">
+  <div class="walk-pin">
+    <div class="walk-words">
+      <h2>The whole app, live</h2>
+      <p class="lead">The real Nidhi with made-up sample data. Keep scrolling and it walks you through.</p>
+      <ol class="steps">
+      <li data-step="launch"><h3>It opens with a signature</h3><p>A pen writes the N, the gold fills in and the gem drops onto it. Then the app is ready, with nothing to sign up for.</p></li>
+      <li data-step="home"><h3>Your month at a glance</h3><p>Earned, spent, saved and left, your calm streak with its gold coins, and your savings jars.</p></li>
+      <li data-step="spent"><h3>Money goes out</h3><p>The screen turns dark red and your bot walks the form with you, in tears. Spending should feel like something.</p></li>
+      <li data-step="earned"><h3>Money comes in</h3><p>The mood flips to sunrise. Save the entry and the screen bursts with confetti.</p></li>
+      <li data-step="saved"><h3>Money goes into a jar</h3><p>Saving has its own gold vault. It is never counted as spending.</p></li>
+      <li data-step="stats"><h3>See where it went</h3><p>Pie, bars, blocks, trend and calendar charts, with hints on where you can cut back.</p></li>
+      <li data-step="journey"><h3>Walk your journey road</h3><p>Days with no spending are calm days. They pay gold coins, and coins move you along a 3D road.</p></li>
+      <li data-step="planner"><h3>Never miss a bill</h3><p>Tap Paid on a bill and Nidhi records the expense and moves it to the next date.</p></li>
+      <li data-step="accounts"><h3>Every account in one place</h3><p>Cash, bank and cards, with what you own, what you owe and what is left.</p></li>
+    </ol>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="phone live" id="livePhone">
+      <div class="screen"><iframe id="app" title="Nidhi app demo" tabindex="-1"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="gallery">
+  <div class="gallery-pin">
+    <h2>Built for real life</h2>
+    <div class="rail" id="rail">
+      <figure><div class="phone"><div class="screen"><img src="shots/add-expense.jpg" width="473" height="938" alt="Entry in seconds"></div></div><figcaption><b>Entry in seconds</b>Own keypad, one-tap amounts and bookmarks.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/stats-pie.jpg" width="473" height="938" alt="Charts you can share"></div></div><figcaption><b>Charts you can share</b>Save any chart as an image.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/recap-top.jpg" width="473" height="938" alt="Monthly recap"></div></div><figcaption><b>Monthly recap</b>Your month told as a short story.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/jar-road.jpg" width="473" height="938" alt="Savings jars"></div></div><figcaption><b>Savings jars</b>Each goal gets its own road of milestones.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/rewards.jpg" width="473" height="938" alt="Rewards"></div></div><figcaption><b>Rewards</b>Calm days, weekly challenges, XP and levels.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/reminders.jpg" width="473" height="938" alt="Gentle reminders"></div></div><figcaption><b>Gentle reminders</b>Nightly tracking, bills and tasks.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/icons.jpg" width="473" height="938" alt="Your categories"></div></div><figcaption><b>Your categories</b>Colour icons or any emoji.</figcaption></figure>
+      <figure><div class="phone"><div class="screen"><img src="shots/more.jpg" width="473" height="938" alt="Your data"></div></div><figcaption><b>Your data</b>Back up, restore, import Excel or CSV, export PDF.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="jar" class="jar">
+  <div class="jar-pin">
+    <img id="jarImg" src="mark.svg" alt="A savings jar filling with coins">
+    <div>
+      <h2>Watch it fill up</h2>
+      <output id="jarPct">0%</output>
+      <p>Name a goal, set a target and add to it when you can. Keep scrolling to fill this one.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bots" class="bots">
+  <h2>35 bots to unlock</h2>
+  <p class="lead">Each one is drawn in code. Pick one and see how it takes your good days and your bad ones.</p>
+  <div class="bots-grid">
+    <div class="stage">
+      <div id="stage"></div>
+      <p><b id="botName"></b><span id="botRole"></span></p>
+      <p class="actions">
+        <button class="btn small" data-mood="joy" type="button">I earned</button>
+        <button class="btn small ghost" data-mood="sad" type="button">I spent</button>
+        <button class="btn small ghost" data-mood="calm" type="button">Calm day</button>
+      </p>
+    </div>
+    <div class="roster" id="roster"></div>
+  </div>
+</section>
+
+<section class="vault">
+  <h2>Zero internet permission.</h2>
+  <p>Android itself stops Nidhi from going online, so your entries cannot be sent anywhere by the app.</p>
+  <ul>
+    <li>No account and no ads</li>
+    <li>Optional PIN lock with a wait after wrong tries</li>
+    <li>Android cloud backup turned off</li>
+    <li>30-day recycle bin</li>
+  </ul>
+  <p class="fine">The PIN locks the screen but does not encrypt the data, and backup files are not encrypted. Keep them private.</p>
+</section>
+
+<section id="download" class="download">
+  <h2>Put Nidhi on your phone</h2>
+  <p class="actions"><a class="btn big" id="apk" download>Download the APK</a></p>
+  <p id="apkNote" class="fine" aria-live="polite">For Android 8.0 and later.</p>
+  <ol>
+    <li><b>Download</b> the APK on your Android phone.</li>
+    <li><b>Allow</b> your browser to install unknown apps when Android asks.</li>
+    <li><b>Open</b> Nidhi and add your accounts and opening balances.</li>
+  </ol>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Talk to me</h2>
+  <p class="lead">A bug, an idea, or just how your month went.</p>
+  <form id="form">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Message<textarea name="message" rows="2" required></textarea></label>
+    <p class="actions" id="send"></p>
+    <p id="formNote" class="fine" aria-live="polite"></p>
+  </form>
+  <p class="actions" id="links"></p>
+</section>
+</main>
+
+<footer>Nidhi. All screens use made-up sample data.</footer>
+
+<script src="config.js"></script>
+<script src="app/store.js"></script>
+<script src="app/roster.js"></script>
+<script src="app/bot-stills.js"></script>
+<script src="app/nidhi3d.js"></script>
+<script src="demo.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
